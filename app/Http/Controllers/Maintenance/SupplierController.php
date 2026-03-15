@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Maintenance;
 use App\Http\Controllers\Controller;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use app\http\Controllers\ActivityLogController;
 
 class SupplierController extends Controller
 {
@@ -30,6 +32,12 @@ class SupplierController extends Controller
 
         Supplier::create($request->all());
 
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'CREATE_SUPPLIER',
+            "Created supplier: {$request->name}"
+        );
+
         return redirect()->route('maintenance.suppliers.index')
                          ->with('success', 'Supplier created successfully.');
     }
@@ -50,6 +58,12 @@ class SupplierController extends Controller
 
         $supplier->update($request->all());
 
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'UPDATE_SUPPLIER',
+            "Updated supplier: {$supplier->name}"
+        );
+
         return redirect()->route('maintenance.suppliers.index')
                          ->with('success', 'Supplier updated successfully.');
     }
@@ -57,6 +71,13 @@ class SupplierController extends Controller
     public function destroy(Supplier $supplier)
     {
         $supplier->delete();
+
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'DELETE_SUPPLIER',
+            "Deleted supplier: {$supplier->name}"
+        );
+
         return redirect()->route('maintenance.suppliers.index')
                          ->with('success', 'Supplier deleted successfully.');
     }

@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers\Maintenance;
 
+use App\Http\Controllers\ActivityLogController; // Add this import
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProductController extends Controller
 {
@@ -31,7 +33,8 @@ class ProductController extends Controller
         ]);
 
         Product::create($request->all());
-
+        $product = Product::all();
+    
         return redirect()->route('maintenance.products.index')
                          ->with('success', 'Product created successfully.');
     }
@@ -53,6 +56,8 @@ class ProductController extends Controller
 
         $product->update($request->all());
 
+         
+        $product = Product::all();
         return redirect()->route('maintenance.products.index')
                          ->with('success', 'Product updated successfully.');
     }
@@ -60,6 +65,9 @@ class ProductController extends Controller
     public function destroy(Product $product)
     {
         $product->delete();
+
+          
+        $product = Product::all();
         return redirect()->route('maintenance.products.index')
                          ->with('success', 'Product deleted successfully.');
     }

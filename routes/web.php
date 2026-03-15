@@ -45,8 +45,8 @@ Route::middleware(['auth', 'role:admin,staff'])->group(function () {
 Route::middleware(['auth', 'role:admin'])->group(function () {
     
     Route::get('/sales-report', [SalesReportController::class, 'index'])->name('sales.report');
-    Route::get('/activity-log', [ActivityLogController::class, 'index'])->name('activity.log');
-    Route::get('/activity', [ActivityLogController::class, 'index'])->name('activity.logs');
+    Route::get('/activity', [ActivityLogController::class, 'index'])->name('activity');
+  
 
     Route::prefix('maintenance')->group(function () {
         

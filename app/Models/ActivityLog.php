@@ -2,21 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ActivityLog extends Model
 {
-    use HasFactory;
+    public $timestamps = false;
+
 
     protected $fillable = [
         'user',
         'activity',
-        'description'
+        'description',
+        'created_at',
+        
     ];
 
     protected $casts = [
         'created_at' => 'datetime',
-        'updated_at' => 'datetime'
     ];
+    
+   
 }

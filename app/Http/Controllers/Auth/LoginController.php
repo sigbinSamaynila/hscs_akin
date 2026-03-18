@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\ActivityLogController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,6 +24,8 @@ class LoginController extends Controller
     if (Auth::attempt($credentials)) {
         $request->session()->regenerate();
 
+
+
         // ✅ Always redirect to dashboard after login
         return redirect()->route('dashboard');
     }
@@ -41,3 +44,5 @@ class LoginController extends Controller
         return redirect()->route('login');
     }
 }
+    
+    

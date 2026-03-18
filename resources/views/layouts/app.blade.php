@@ -517,7 +517,7 @@
                 </div>
 
                 <div class="nav-item">
-                    <a href="{{ route('activity') }}" class="nav-link {{ request()->routeIs('activity') ? 'active' : '' }}">
+                    <a href="{{ route('activity.index') }}" class="nav-link {{ request()->routeIs('activity.index') ? 'active' : '' }}">
                         <i class="fas fa-history"></i>
                         <span>Activity Log</span>
                     </a>

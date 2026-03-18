@@ -20,7 +20,7 @@
                 <td>{{ $log->user }}</td>
                 <td>{{ $log->activity }}</td>
                 <td>{{ $log->description }}</td>
-                <td>{{ $log->created_at->format('Y-m-d H:i:s') }}</td>
+                <td>{{ \Carbon\Carbon::parse($log->created_at)->format('Y-m-d H:i:s') }}</td>
             </tr>
             @endforeach
         </tbody>

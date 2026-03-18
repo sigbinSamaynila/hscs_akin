@@ -8,6 +8,8 @@ use App\Models\Supplier;
 use App\Models\Product;
 use App\Models\Category; // Importante para sa filter
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ActivityLogController; // Add this import
 
 class InventoryController extends Controller
 {
@@ -49,6 +51,12 @@ class InventoryController extends Controller
     {
         $suppliers = Supplier::all();
         $products = Product::with('category')->get();
+
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'ACCESS_INVENTORY_CREATE',
+            "Accessed inventory creation page"
+        );
         return view('inventory.create', compact('suppliers', 'products'));
     }
 
@@ -78,6 +86,12 @@ class InventoryController extends Controller
             'quantity'        => $request->quantity,
         ]);
 
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'CREATE_INVENTORY',
+            "Created inventory item: {$product->name}"
+        );
+
         return redirect()->route('inventory.index')->with('success', 'Inventory added successfully.');
     }
 
@@ -85,6 +99,11 @@ class InventoryController extends Controller
     {
         $suppliers = Supplier::all();
         $products = Product::with('category')->get();
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'ACCESS_INVENTORY_EDIT',
+            "Accessed inventory edit page for item: {$inventory->product->name}"
+        );
         return view('inventory.edit', compact('inventory', 'suppliers', 'products'));
     }
 
@@ -113,12 +132,23 @@ class InventoryController extends Controller
             'quantity'        => $request->quantity,
         ]);
 
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'UPDATE_INVENTORY',
+            "Updated inventory item: {$product->name}"
+        );
+
         return redirect()->route('inventory.index')->with('success', 'Inventory updated successfully.');
     }
 
     public function destroy(Inventory $inventory)
     {
         $inventory->delete();
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'DELETE_INVENTORY',
+            "Deleted inventory item: {$inventory->product->name}"
+        );
         return redirect()->route('inventory.index')->with('success', 'Inventory deleted successfully.');
     }
 }

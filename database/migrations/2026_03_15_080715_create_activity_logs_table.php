@@ -25,3 +25,10 @@ return new class extends Migration
         Schema::dropIfExists('activity_logs');
     }
 };
+Schema::create('activity_logs', function (Blueprint $table) {
+    $table->id();
+    $table->string('user');
+    $table->string('activity');
+    $table->text('description');
+    $table->timestamp('created_at')->useCurrent();
+});

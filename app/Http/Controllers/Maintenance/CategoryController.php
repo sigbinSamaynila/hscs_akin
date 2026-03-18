@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\UserController;
 
 
 class CategoryController extends Controller
@@ -30,7 +29,7 @@ class CategoryController extends Controller
 
         $category = Category::create($request->only('name'));
          ActivityLogController::log(
-            Auth::user()->name ?? $category->name, 
+            Auth::user()->name ?? 'Admin', 
             'CREATE_CATEGORY',
             "Created category: {$category->name}" 
         );
@@ -67,7 +66,7 @@ class CategoryController extends Controller
          $categoryName = $category->name;
         $category->delete();
          ActivityLogController::log(
-            Auth::user()->name ?? 'System', 
+            Auth::user()->name ?? 'Admin', 
             'DELETE_CATEGORY',
             "Deleted category: {$categoryName}" 
         );

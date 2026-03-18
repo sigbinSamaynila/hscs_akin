@@ -15,24 +15,15 @@ class ActivityLogController extends Controller
     }
 
 
-    public static function log($user, $activity, $description)
+    public static function log($user, $activity, $description, $created_at = null)
     {
         ActivityLog::create([
             'user' => $user,
             'activity' => $activity,
-            'description' => $description
+            'description' => $description,
+            'created_at' => $created_at ?? now(),
         ]);
     }
-    public function login(Request $request)
-{
-    // login logic
-
-    ActivityLogController::log(
-        auth()->user()->name,
-        "Login",
-        "User logged into the system"
-    );
-
-    return redirect('/dashboard');
-}
+    
+   
 }

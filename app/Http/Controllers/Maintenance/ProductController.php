@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Maintenance;
 
-use App\Http\Controllers\ActivityLogController; // Add this import
+
 use App\Http\Controllers\Controller;
 use App\Models\Product;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Controllers\ActivityLogController; // Add this import
 
 class ProductController extends Controller
 {
@@ -34,7 +35,13 @@ class ProductController extends Controller
 
         Product::create($request->all());
         $product = Product::all();
-    
+
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'CREATE_PRODUCT',
+            "Created product: {$product->first()->name}"
+        );
+
         return redirect()->route('maintenance.products.index')
                          ->with('success', 'Product created successfully.');
     }
@@ -42,6 +49,12 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $categories = Category::all();
+
+        ActivityLogController::log(
+            Auth::user()->name ?? 'Admin',
+            'EDIT_PRODUCT',
+            "Editing product: {$product->first()->name}"
+        );
         return view('maintenance.products.edit', compact('product', 'categories'));
     }
 
@@ -55,9 +68,15 @@ class ProductController extends Controller
         ]);
 
         $product->update($request->all());
-
-         
         $product = Product::all();
+
+        ActivityLogController::log(
+            Auth::user()->name??'Admin',
+            'UPDATE_PRODUCT',
+            "Updated product:{$product->first()->name}"
+        );
+
+
         return redirect()->route('maintenance.products.index')
                          ->with('success', 'Product updated successfully.');
     }
@@ -68,6 +87,11 @@ class ProductController extends Controller
 
           
         $product = Product::all();
+        ActivityLogController::log(
+            Auth::user()->name??'Admin',
+            'DELETE_PRODUCT',
+            "Deleted product: {$product->first()->name}"
+        );
         return redirect()->route('maintenance.products.index')
                          ->with('success', 'Product deleted successfully.');
     }
